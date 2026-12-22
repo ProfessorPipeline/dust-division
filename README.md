@@ -1,22 +1,28 @@
-# Dust Division
+# Team Tanks Armageddon • Offline practice
 
-A single-player, 4v4 arcade tank battle in Copper Canyon. You and three blue bots face four red bots. The first team to score 15 knockouts wins.
+Open **index.html** in a desktop browser, select **Play**, and choose a terrain. No installation, account, or server is needed for practice. On GitHub, download the raw HTML file first.
 
-Download **index.html** using GitHub’s **Download raw file** button and open it in a desktop browser with WebGL 2 enabled. The entire game runs offline. Click **Play Now** to capture your mouse. No editor or server is required.
+Drive into a tower ring and stay there until the light turns blue. Your team earns one point per second for each tower held. First to 90 wins. Green pickups repair armor and yellow ones grant rapid fire.
 
-| Action | Control |
+| Action | Key |
 |---|---|
-| Drive and turn | W A S D or arrow keys |
-| Aim horizontally | Mouse or Q / E |
-| Recenter turret | R |
-| Fire continuously | Hold left click or left Ctrl |
+| Drive and turn | WASD or arrows |
+| Aim | Mouse or Q / E |
+| Recenter | R |
+| Shoot | Left click or left Ctrl |
 | Boost | Shift |
 | Jump | Space |
-| Toggle fullscreen | F or menu button |
-| Pause and release mouse | P or Escape |
+| Fullscreen | F |
+| Pause | P or Esc |
 
-The cannon adjusts elevation when aligned with an enemy. Green crystals restore armor. Gold crystals grant nine seconds of rapid fire. Boost into a ramp for a longer launch. Press Space near the lip for extra height. Momentum carries through jumps, so line up before takeoff. The gold radar marker shows your position and aim.
+The browser game is an unofficial practice companion. The title and level screens use captures from the supplied Team Tanks 3.0 client. The 3D vehicles, training field, bots, scoring and physics run separately in JavaScript. Five terrain themes share a single layout. The browser build has no connection to Gamevial accounts or servers.
 
-## Development
+## Original Windows client
 
-Use Node.js and npm. Run `npm ci` followed by `npm run build` to regenerate the standalone index.html from screen.html and the JavaScript modules. The generated file includes Three.js and Barlow fonts. See THREE-LICENSE and FONT-LICENSE.
+**teamtanks.zip** is the supplied archive, unchanged. It contains one Windows Shockwave executable and no source or server. The game reaches the level selector offline, but no multiplayer match was available there.
+
+On this Ubuntu desktop, run **bash original.sh** from the project directory to view the original client in an isolated window. Close the window to quit. The optional launcher uses Bubblewrap, a nested Xephyr display and a temporary Wine prefix with no network or sound. It requires X11 or Xwayland, xwininfo, xkbcomp, curl, unzip and Ubuntu package access for missing tools. On a fresh checkout it downloads a checksum-pinned Wine 11 build and extracts Xephyr and xdotool locally. Allow about 1.5 GB including temporary files. This is separate from the standalone browser game.
+
+## Rebuild practice mode
+
+Use Node.js, run npm ci and npm run build. Three.js and Barlow license notices are included. Gamevial artwork and the original program remain the property of their respective owners.
