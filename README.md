@@ -9,11 +9,13 @@ Download **index.html** using GitHub’s **Download raw file** button and open i
 | Drive and turn | W A S D or arrow keys |
 | Aim horizontally | Mouse or Q / E |
 | Recenter turret | R |
-| Fire continuously | Hold left click or Space |
+| Fire continuously | Hold left click or left Ctrl |
 | Boost | Shift |
+| Jump | Space |
+| Toggle fullscreen | F or menu button |
 | Pause and release mouse | P or Escape |
 
-The cannon adjusts elevation when aligned with an enemy. Green crystals restore armor. Gold crystals grant nine seconds of rapid fire. Use boost to launch off ramps. The gold radar marker shows your position and aim.
+The cannon adjusts elevation when aligned with an enemy. Green crystals restore armor. Gold crystals grant nine seconds of rapid fire. Boost into a ramp for a longer launch. Press Space near the lip for extra height. Momentum carries through jumps, so line up before takeoff. The gold radar marker shows your position and aim.
 
 ## Development
 
