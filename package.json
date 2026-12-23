@@ -1,9 +1,13 @@
 {
-  "name": "teamtanks-practice",
+  "name": "teamtanks-armageddon",
   "version": "1.0.0",
-  "description": "",
+  "description": "Gamevial Team Tanks web adaptation with solo and multiplayer stunt battles.",
   "scripts": {
-    "build": "node build.js"
+    "build": "tsc --noEmit && node build.js",
+    "start": "npm run build && node server.mjs",
+    "test": "npm run build && esbuild tests.ts --bundle --platform=node --outfile=tests.cjs && node tests.cjs && node network/sync.test.mjs",
+    "browser": "node verification/browser.mjs",
+    "prestart": "node setup.mjs"
   },
   "keywords": [],
   "author": "",
@@ -11,7 +15,16 @@
   "dependencies": {
     "@fontsource/barlow": "^5.3.1",
     "@fontsource/barlow-condensed": "^5.3.1",
+    "cannon-es": "^0.20.0",
     "esbuild": "^0.28.2",
-    "three": "^0.180.0"
+    "three": "^0.180.0",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.180.0",
+    "@types/ws": "^8.18.2",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2"
   }
 }

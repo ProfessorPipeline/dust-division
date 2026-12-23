@@ -1,38 +1,51 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Team Tanks • Offline Practice</title>
-<style>
-@font-face{font-family:heavy;src:url(data:font/woff2;base64,TITLEFONT)}
-@font-face{font-family:ui;src:url(data:font/woff2;base64,BODYFONT)}
-*{box-sizing:border-box;user-select:none}body{margin:0;overflow:hidden;background:#152034;color:#fff;font:16px ui}canvas{display:block}#menu,#full{right:calc(3vw + 125px)}#hud{position:absolute;inset:0}#menu{background:linear-gradient(90deg,#09152df5,#10213ac4 24%,transparent 66%);display:flex;align-items:center;padding:0 7vw}#panel{font-size:min(10.5vw,16vh)}h1{font:1em/.78 heavy;margin:.15em 0 .22em;letter-spacing:-.025em;text-shadow:0 .045em #101c33}b{color:#ffcb35;font-weight:400}.label{letter-spacing:.18em;font-size:clamp(12px,1vw,18px);display:flex;gap:14px;align-items:center}.label:before{content:'';width:42px;height:13px;background:repeating-linear-gradient(110deg,#ffcb35 0 7px,transparent 7px 10px)}
-button{cursor:pointer;background:#ffca30;border:none;color:#101b30;font:28px heavy;padding:12px 32px;transform:skew(-7deg);box-shadow:0 5px #d27818;margin:4vh 0}button:hover{background:#ffdf72}#start{min-width:250px;display:flex;justify-content:space-between;gap:45px}#guide{font-size:14px;line-height:2.4;color:#edf5ff}kbd{font:13px ui;padding:3px 7px;border-radius:4px;background:#ffffff20;border:1px solid #ffffff70;margin-right:5px}#sound,#full{position:absolute;right:3vw;top:3vh;margin:0;font:14px ui;padding:10px 16px;background:#102038cc;color:white;box-shadow:none}#full{right:calc(3vw + 125px)}#hud{pointer-events:none;font:24px heavy;text-shadow:0 2px 3px #10203888}
-#score,#msg,#aim{position:absolute;left:50%;transform:translateX(-50%);text-align:center}#score{top:3vh;background:#101b30ef;display:flex;align-items:center;font-size:34px;clip-path:polygon(5% 0,100% 0,95% 100%,0 100%)}i{font-style:normal;padding:5px 36px;background:#136eff}i:last-child{background:#ed3835}small{font:13px ui;letter-spacing:.1em;padding:0 16px}#msg{top:17%;font-size:36px}#aim{top:50%;width:28px;height:28px;border:3px solid white;border-radius:50%;box-shadow:0 0 4px #222;transform:translate(-50%,-50%)}#aim:after{content:'';position:absolute;inset:9px;background:white}footer{position:absolute;bottom:4vh;left:4vw;right:4vw;display:flex;justify-content:space-between;align-items:end}meter{display:block;width:220px;height:22px;accent-color:#52ffa5}#weapon{text-align:right}#reload{height:6px;background:#ffce36;margin-top:8px;transform-origin:left} [hidden]{display:none!important}
-
-#lobby{position:absolute;inset:0;background:#080809;display:grid;place-items:center}
-#card{position:relative;width:min(100vw,133.333vh);aspect-ratio:4/3;background:center/cover url(data:image/jpeg;base64,COVER);container-type:inline-size}
-#card.select{background-image:url(data:image/png;base64,LEVELS)}
-#card button{position:absolute;background:transparent;box-shadow:none;padding:0;margin:0;transform:none;width:22%;height:8%;right:2%;border-radius:8px}
-#card button:hover,#card button:focus-visible{background:#ffdf5833;outline:2px solid #fff}
-#card #play{top:71%}#card #options{top:79.5%}#card #leave{top:88%}
-#stamp,#rules,#prefs{position:absolute;background:#08080df5;color:#fff;text-align:center;padding:1.5cqw;font:1.7cqw/1.5 ui;border:1px solid #ffffff50}
-#stamp{bottom:2%;left:0;width:25%;height:28%;padding-top:2.6cqw}
-#card strong{display:block;color:#ffdc21;font:3.3cqw heavy}
-#rules{left:29%;width:42%;top:30%;border-radius:50%;height:48%;display:grid;align-content:center}
-#prefs{top:40%;left:21%;width:55%}
-#card #back{left:2%;top:7%}
-#card .choice{height:16%;width:19%}
-#card #random{bottom:9%;left:40%}
-#card #closePrefs{position:relative;background:#ffca30;right:auto;margin-top:1em;font-size:2cqw}
-#menu{background:#07091bcc}#panel{font-size:min(9vw,13vh)}
-#panel button{display:inline-flex;font-size:22px;min-width:auto;margin-right:15px}
-</style>
-<body><div id=lobby><div id=card>
-<div id=home><div id=stamp><strong>OFFLINE</strong>Practice • 4 vs 4<br><br>Drive into a ring to<br>capture its light tower.<br>First to 90 wins.</div>
-<button id=play aria-label="Play"></button><button id=options aria-label="Options"></button><button id=leave aria-label="Exit"></button>
-<div id=prefs hidden><strong>CONTROLS</strong>WASD · Drive &nbsp; Shift · Boost &nbsp; Space · Jump<br>Mouse · Aim &nbsp; Click · Fire &nbsp; R · Recenter<br>F · Fullscreen &nbsp; P · Pause<br><button id=closePrefs>OK</button></div></div>
-<div id=select hidden><div id=rules><strong>OFFLINE PRACTICE</strong>Choose a terrain to play<br>one shared training layout.<br><br>WASD · Drive &nbsp; Space · Jump<br>Mouse · Aim &nbsp; Click · Fire<br>F · Fullscreen &nbsp; P · Pause</div>
-<button id=back aria-label="Back"></button><button id=random aria-label="Random terrain"></button></div></div></div>
-<div id=menu hidden><div id=panel><div class=label>TEAM TANKS • PRACTICE</div><h1 id=title>TEAM<br><b>TANKS</b></h1><div class=label id=mode>4V4 &nbsp; / &nbsp; HOLD TOWERS</div>
-<button id=start>RESUME <span>➜</span></button><button id=main>MAIN MENU</button>
-<div id=guide><kbd>W A S D</kbd> Drive &nbsp; <kbd>MOUSE</kbd> Aim &nbsp; <kbd>CLICK</kbd> Fire<br><kbd>SHIFT</kbd> Boost &nbsp; <kbd>SPACE</kbd> Jump &nbsp; <kbd>F</kbd> Fullscreen &nbsp; <kbd>P</kbd> Pause</div></div></div>
-<button id=full>FULLSCREEN</button><button id=sound>SOUND ON</button>
-<div id=hud hidden><canvas id=map width=240 height=240 style="position:absolute;right:3vw;top:3vh;width:min(22vh,18vw);border:2px solid #ffffff99;background:#081631bc;border-radius:50%"></canvas><div id=score><i id=blue>0</i><small>HOLD TOWERS · 90</small><i id=red>0</i></div><div id=msg></div><div id=aim></div><footer><div><span id=health></span><meter id=hp max=100></meter></div><div><div id=weapon></div><div id=reload></div></div></footer></div>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>TeamTanks • Armageddon</title>
+<style>/*STYLE*/</style></head>
+<body>
+<div id="lobby">
+ <main>
+  <div class="poster">
+   <div class="cover"></div>
+   <div class="day"><span class="star">★</span><div><small>Weapon of the day</small><strong id="daily"></strong></div></div>
+  </div>
+  <section class="terminal">
+   <header><h1>Battle lobby</h1><div class="tabs"><button id="solo">Solo</button><button id="multi">Multiplayer</button></div></header>
+   <div class="line"><label for="tag">Tank tag</label><input id="tag" maxlength="18" spellcheck="false" value="Pilot"><button id="controlMode">Pro Mode</button></div>
+   <div class="columns"><span id="listTitle">Select arena</span><span id="countLabel">4 vs 4</span></div>
+   <div id="list"></div>
+   <div class="line"><label>Team</label><div class="tabs teams"><button data-side="-1">Red</button><button data-side="0">Auto</button><button data-side="1">Blue</button></div></div>
+   <button id="play">Play <span>❯❯</span></button>
+   <div class="foot"><span id="status" role="status"></span> <a id="hostLink" href="http://127.0.0.1:4173" hidden>Open server ↗</a></div>
+  </section>
+  <nav><button id="guide">Controls</button><button id="sound">Sound on</button><button id="full">Fullscreen</button></nav>
+ </main>
+</div>
+<canvas id="world" hidden></canvas>
+<div id="hud" hidden>
+ <div id="stats">
+  <div>health <span><i id="hp"></i></span><b id="hpText"></b></div>
+  <div>charge <span><i id="power"></i></span><b id="powerText"></b></div>
+  <small id="rank"></small>
+ </div>
+ <div id="points"><strong id="pts"></strong><div id="match"><b id="red"></b><div id="posts"></div><b id="blue"></b></div><div id="timer"></div></div>
+ <div id="loadout"><div><div id="ammo"></div><div id="weapon"></div><div id="reload"></div><small id="featured"></small></div><div id="badge">❯</div></div>
+ <div id="strip"><button id="collapse" aria-label="Toggle control strip">›</button><div><button id="mode"></button><div id="hints"></div></div></div>
+ <div id="events"><span>TAB &amp; ENTER to chat</span><div id="feed"></div><input id="chat" hidden maxlength="100" placeholder="Enter to send" autocomplete="off"></div>
+ <div id="corner"><canvas id="radar" width="300" height="300"></canvas><div id="icon"><svg viewBox="0 0 64 75" aria-label="Tank heading"><g stroke="#111" stroke-width="3"><path d="M12 16H52V68H12Z"/><path fill="#101114" d="M3 19H15V37H3ZM3 47H15V65H3ZM49 19H61V37H49ZM49 47H61V65H49Z"/><path d="M20 31H27V2H36V31H44V52H20Z"/></g></svg></div></div>
+ <div id="reticle"></div><div id="alert"></div>
+</div>
+<dialog id="pause"><h2 id="pauseTitle">Paused</h2><p id="pauseText"></p><div class="tabs teams"><button id="joinRed">Join Red</button><button id="joinBlue">Join Blue</button></div><button id="resume">Resume</button><button id="back">Return to lobby</button><button id="pauseHelp">Controls</button><div id="error"></div></dialog>
+<dialog id="help"><h2>Controls</h2><p>Drive into a tower ring and hold it uncontested. Control more towers to score each second. First to 120 or the lead at 4:00 wins.</p>
+<table><tr><th>Action</th><th>Pro</th><th>Casual</th></tr>
+<tr><td>Drive / steer</td><td>W A S D</td><td>Arrows</td></tr>
+<tr><td>Turret</td><td>Mouse</td><td>Auto elevation</td></tr>
+<tr><td>Fire</td><td>Left click</td><td>Ctrl</td></tr>
+<tr><td>Zoom / detonate</td><td>Right click</td><td>Hold Ctrl</td></tr>
+<tr><td>Jump / flip</td><td colspan="2">Space + direction</td></tr>
+<tr><td>Stock cannon</td><td colspan="2">X</td></tr><tr><td>Boost / slide</td><td colspan="2">Shift</td></tr>
+<tr><td>Mode / camera / radar</td><td colspan="2">M / C / R</td></tr>
+<tr><td>Center gun / fullscreen</td><td colspan="2">Q / F</td></tr>
+<tr><td>Chat / pause</td><td colspan="2">Tab or Enter / Esc or P</td></tr></table>
+<p>Chain clean landings and drifts to charge up. At full charge your golden shield blocks damage. Collect special weapons inside purple rings. Guide S.H.A.R.K. by aiming, then detonate with secondary fire.</p><button id="got">Got it</button></dialog>
 <script>/*GAME*/</script></body></html>

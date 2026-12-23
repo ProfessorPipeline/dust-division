@@ -1,2 +1,4 @@
 node_modules/
 .runtime/
+server.mjs
+tests.cjs
